@@ -82,7 +82,7 @@ sed -i '/cp -f \$bin\/ramdisk.img split_img/d' "$ROOT/local/AIK-mobile/unpackimg
 
 # --- ramdisk.img was removed (256 MB root-only mount placeholder); drop it
 #     from the chmod lines so AIK scripts run without "No such file" warnings.
-# --- AIK.s unpackimg.sh sources ker_ver from its own dir, but the original
+# --- AIK's unpackimg.sh sources ker_ver from its own dir, but the original
 #     zip ships it in local/binary; copy it so "Done!" has no missing-file error.
 cp "$ROOT/local/binary/ker_ver" "$ROOT/local/AIK-mobile/ker_ver" 2>/dev/null || true
 
