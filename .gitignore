@@ -1,0 +1,12 @@
+# UKA non-root port — build output
+noroot/
+
+# APK artifacts (never publish)
+*.apk
+*.apk.idsig
+*.jks
+keystore.jks
+
+# OS junk
+.DS_Store
+Thumbs.db
