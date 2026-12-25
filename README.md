@@ -1,9 +1,10 @@
 # UKA Non-Root — Universal Kitchen for Android (terminal)
 
-UKA 5.21 (Unpacker Kitchen for Android, English by @DeGRuS) ported to run
+UKA (Unpacker Kitchen for Android) ported to run
 without root, Magisk, or `/system` writes — straight from the any Terminal tool(
 Termux/adb). Everything lives in `./noroot`.
-
+Download the Zip from here 
+https://github.com/blackeangel/UKA/releases/tag/527
 ## Setup & run
 
 ```sh
