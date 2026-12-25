@@ -1,8 +1,8 @@
-# UKA Non-Root — Universal Kitchen for Android (AntiGem terminal)
+# UKA Non-Root — Universal Kitchen for Android (terminal)
 
 UKA 5.21 (Unpacker Kitchen for Android, English by @DeGRuS) ported to run
-without root, Magisk, or `/system` writes — straight from the AntiGem (or any
-Termux/adb) terminal. Everything lives in `./noroot`.
+without root, Magisk, or `/system` writes — straight from the any Terminal tool(
+Termux/adb). Everything lives in `./noroot`.
 
 ## Setup & run
 
