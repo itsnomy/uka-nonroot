@@ -1,0 +1,6 @@
+#!/system/bin/sh
+# UKA 5.21 non-root launcher
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$HERE/noroot"
+export PATH="$ROOT/bin:$ROOT/local/binary:$PATH"
+exec /system/bin/sh "$ROOT/bin/menu" "$@"
