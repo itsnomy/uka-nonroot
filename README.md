@@ -8,8 +8,8 @@ https://xdaforums.com/attachments/uka_5-21_magisk_en_degrus-zip.5977629/
 ## Setup & run
 
 ```sh
-bash setup_noroot.sh   # once: extracts the original UKA zip into ./noroot
-sh uka                 # launch the kitchen menu
+bash setup_noroot.sh   
+sh uka
 ```
 
 Keep the folder at a stable path — the scripts use absolute paths generated at
