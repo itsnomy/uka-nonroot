@@ -62,9 +62,9 @@ p = sys.argv[1]
 s = open(p).read()
 s = s.replace("""                        os.chmod(dir_target, int(mode, 8))
                         os.chown(dir_target, uid, gid)""",
-"""                        os.chmod(dir_target, int(mode, 8))
+"""                       os.chmod(dir_target, int(mode, 8))
                         if os.geteuid() == 0:
-                            os.chown(dir_target, uid, gid)""")
+                             os.chown(dir_target, uid, gid)""")
 s = s.replace("""                       os.chmod(file_target, int(mode, 8))
                         os.chown(file_target, uid, gid)""",
 """                        os.chmod(file_target, int(mode, 8))
@@ -79,6 +79,12 @@ for f in "$ROOT/local/AIK-mobile/unpackimg.sh" "$ROOT/local/AIK-mobile/repackimg
     sed -i 's@^\( *\)\$bin/remount.sh --mount-only || return 1;@\1# non-root port: ramdisk remount needs loop mount, skipped\n\1# &@' "$f"
 done
 sed -i '/cp -f \$bin\/ramdisk.img split_img/d' "$ROOT/local/AIK-mobile/unpackimg.sh"
+
+# --- ramdisk.img was removed (256 MB root-only mount placeholder); drop it
+#     from the chmod lines so AIK scripts run without "No such file" warnings.
+for f in "$ROOT/local/AIK-mobile/unpackimg.sh" "$ROOT/local/AIK-mobile/repackimg.sh" "$ROOT/local/AIK-mobile/cleanup.sh"; do
+    sed -i 's# \$bin/ramdisk.img##' "$f"
+done
 
 # --- typo /dev/nul (Android's /dev has it as null; creating it needs root)
 grep -rl '/dev/nul\b' "$ROOT/local/binary" 2>/dev/null | while read -r f; do
@@ -185,12 +191,6 @@ if old in s:
     print("patched unpack_img_erofs")
 open(p, 'w').write(s)
 PYEOF
-
-# --- ramdisk.img was removed (256 MB root-only mount placeholder); drop it
-from the chmod lines so AIK scripts run without "No such file" warnings.
-for f in "$ROOT/local/AIK-mobile/unpackimg.sh" "$ROOT/local/AIK-mobile/repackimg.sh" "$ROOT/local/AIK-mobile/cleanup.sh"; do
-    sed -i 's# $bin/ramdisk.img##g' "$f"
-done
 
 # --- python deps for the bundled scripts
 python3 - <<'EOF'
