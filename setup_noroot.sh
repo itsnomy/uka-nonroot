@@ -5,7 +5,7 @@
 # Requires: unzip, xz-utils (tar), python3, and busybox (pkg install busybox).
 set -euo pipefail
 
-SRC_ZIP="${1:-/data/user/0/ai.antigem/files/home/.antigem/uploads/36cccb1821c84bc3/UKA_5.21_magisk_EN_DeGRuS.zip}"
+SRC_ZIP="${1:-/sdcard/UKA_5.21_magisk_EN_DeGRuS.zip}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$HERE/noroot"
 STAGE="$HERE/.setup"
@@ -106,7 +106,7 @@ open(p, 'w').write(s)
 PYEOF
 
 # --- Python 3.12+ removed 'imp'; img2sdat's common.py still imports it.
-cat > "$ROOT/local/binary/bin_system/img2sdat-master/imp.py" <<'PYEOF'	"""Compatibility shim for the removed stdlib 'imp' module (Python 3.12+é.""""
+cat > "$ROOT/local/binary/bin_system/img2sdat-master/imp.py" <<'PYEOF'	"""Compatibility shim for the removed stdlib 'imp' module (Python 3.12+Ã©.""""
 import os, sys, importlib.util, importlib.machinery
 
 def find_module(name, path=None):
