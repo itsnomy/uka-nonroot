@@ -82,8 +82,12 @@ sed -i '/cp -f \$bin\/ramdisk.img split_img/d' "$ROOT/local/AIK-mobile/unpackimg
 
 # --- ramdisk.img was removed (256 MB root-only mount placeholder); drop it
 #     from the chmod lines so AIK scripts run without "No such file" warnings.
+# --- AIK.s unpackimg.sh sources ker_ver from its own dir, but the original
+#     zip ships it in local/binary; copy it so "Done!" has no missing-file error.
+cp "$ROOT/local/binary/ker_ver" "$ROOT/local/AIK-mobile/ker_ver" 2>/dev/null || true
+
 for f in "$ROOT/local/AIK-mobile/unpackimg.sh" "$ROOT/local/AIK-mobile/repackimg.sh" "$ROOT/local/AIK-mobile/cleanup.sh"; do
-    sed -i 's# \$bin/ramdisk.img##' "$f"
+    sed -i 's# \$bin/ramdisk.img##g' "$f"
 done
 
 # --- typo /dev/nul (Android's /dev has it as null; creating it needs root)
@@ -112,7 +116,8 @@ open(p, 'w').write(s)
 PYEOF
 
 # --- Python 3.12+ removed 'imp'; img2sdat's common.py still imports it.
-cat > "$ROOT/local/binary/bin_system/img2sdat-master/imp.py" <<'PYEOF'	"""Compatibility shim for the removed stdlib 'imp' module (Python 3.12+é.""""
+cat > "$ROOT/local/binary/bin_system/img2sdat-master/imp.py" <<'PYEOF'
+"""Compatibility shim for the removed stdlib 'imp' module (Python 3.12+)."""
 import os, sys, importlib.util, importlib.machinery
 
 def find_module(name, path=None):
@@ -158,6 +163,7 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
 fi
 exec python3 "$DIR/sdat2img.py" "$1" "$2" "$3"
 EOF
+
 chmod +x "$ROOT/bin/sdat2img"
 
 # --- erofs unpack: extract.erofs prints non-fatal "err=-13 type=LINK" warnings
@@ -168,16 +174,16 @@ p = sys.argv[1]
 s = open(p).read()
 old = ''' rm -f config/exception.log
  if [ ! -z "$(getprop ro.product.cpu.abilist64)" ]; then
- extract.erofs64 -x -f -i "$file" 1>/dev/null
+  extract.erofs64 -x -f -i "$file" 1>/dev/null
  else
- extract.erofs -x -f -i "$file" 1>/dev/null
+  extract.erofs -x -f -i "$file" 1>/dev/null
  fi
 if [ $(echo $?) -eq "0" -a ! -s config/exception.log ]; then'''
 new = ''' rm -f config/exception.log erofs_extract.log
  if [ ! -z "$(getprop ro.product.cpu.abilist64)" ]; then
- extract.erofs64 -x -f -i "$file" 1>/dev/null 2>erofs_extract.log
+  extract.erofs64 -x -f -i "$file" 1>/dev/null 2>erofs_extract.log
  else
- extract.erofs -x -f -i "$file" 1>/dev/null 2>erofs_extract.log
+  extract.erofs -x -f -i "$file" 1>/dev/null 2>erofs_extract.log
  fi
  erofs_rc=$?
  if [ "$erofs_rc" -ne "0" ] || grep -qv 'type=LINK' erofs_extract.log 2>/dev/null; then
