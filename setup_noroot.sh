@@ -5,7 +5,7 @@
 # Requires: unzip, xz-utils (tar), python3, and busybox (pkg install busybox).
 set -euo pipefail
 
-SRC_ZIP="${1:-/sdcard/UKA_5.21_magisk_EN_DeGRuS.zip}"
+SRC_ZIP="${1:-/sdcard/UKA_5.27_magisk_sign.zip}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$HERE/noroot"
 STAGE="$HERE/.setup"
